@@ -2,7 +2,7 @@ const emojis = {
   yerbas: '🌿',
   mates: '🧉',
   bombillas: '🥢',
-  termos: '🫖',
+  termos: '🍵',
 }
 
 export const categoryEmoji = (category) => emojis[category] ?? '📦'
