@@ -1,0 +1,33 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  flex: 1;
+}
+
+.item__title {
+  font-size: 1.05rem;
+}
+
+.item__price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--green-700);
+}
+
+.item__btn {
+  margin-top: auto;
+}

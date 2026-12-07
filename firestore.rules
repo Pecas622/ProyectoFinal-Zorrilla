@@ -1,0 +1,21 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catálogo público; se permite actualizar solo el stock (al confirmar una compra)
+    match /products/{productId} {
+      allow read: if true;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock'])
+                    && request.resource.data.stock >= 0;
+      // Habilitar temporalmente para correr "npm run seed" y volver a deshabilitar
+      allow create: if false;
+    }
+
+    // Las órdenes se pueden crear y leer por id, pero no modificar ni borrar
+    match /orders/{orderId} {
+      allow create: if request.resource.data.keys().hasAll(['buyer', 'items', 'total', 'date']);
+      allow get: if true;
+      allow list, update, delete: if false;
+    }
+  }
+}
